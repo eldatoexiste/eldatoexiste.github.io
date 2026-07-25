@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El Dato Existe — extracción y analítica de data que no te entregan</title>
+<meta name="description" content="Cómo sacar data de SUNAT, SIRE, OSCE y recibos de servicios, y convertirla en métricas. Con data oficial, sin scrapear nada. Para equipos técnicos y contadores en Perú.">
+
+<link rel="icon" href="favicon.png" type="image/png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="El Dato Existe">
+<meta property="og:description" content="Extracción y analítica de data que no te entregan. SUNAT, SIRE, OSCE y recibos de servicios.">
+<meta property="og:url" content="https://eldatoexiste.com">
+<meta property="og:image" content="https://eldatoexiste.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<style>
+  @font-face {
+    font-family: "JetBrains Mono";
+    src: url("fonts/JetBrainsMono-Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "JetBrains Mono";
+    src: url("fonts/JetBrainsMono-SemiBold.ttf") format("truetype");
+    font-weight: 600;
+    font-display: swap;
+  }
+
+  :root {
+    --bg: #12100E;
+    --ink: #EDE8E0;
+    --dim: #8A8078;
+    --line: #2F2A24;
+    --acc: #FFB000;
+  }
+
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #FAF8F5;
+      --ink: #1A1714;
+      --dim: #6D6459;
+      --line: #E0D9CF;
+      --acc: #8F5200;
+    }
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+    font-size: 15px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  main {
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: 4.5rem 1.4rem 5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 3.5rem;
+  }
+
+  .wordmark {
+    font-size: clamp(1.35rem, 5.2vw, 1.9rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin: 0;
+    white-space: nowrap;
+  }
+  .wordmark .chev { color: var(--acc); }
+
+  .cursor {
+    display: inline-block;
+    width: 0.55em;
+    height: 1.05em;
+    background: var(--acc);
+    vertical-align: -0.16em;
+    margin-left: 0.12em;
+    animation: blink 1.15s steps(1) infinite;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .cursor { animation: none; } }
+
+  h1 {
+    font-size: clamp(1.5rem, 5vw, 2.15rem);
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    margin: 0 0 1.4rem;
+    text-wrap: balance;
+  }
+
+  p { margin: 0 0 1.1rem; max-width: 58ch; }
+  p:last-child { margin-bottom: 0; }
+
+  .dim { color: var(--dim); }
+
+  section { border-top: 1px solid var(--line); padding-top: 2rem; }
+
+  h2 {
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--dim);
+    margin: 0 0 1.5rem;
+  }
+
+  ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 1.1rem; }
+  ol li { display: flex; gap: 0.9rem; align-items: baseline; }
+  ol .n { color: var(--acc); flex-shrink: 0; }
+  ol .t { max-width: 52ch; }
+
+  .links { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; margin: 0; padding: 0; list-style: none; }
+
+  a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--acc); padding-bottom: 1px; }
+  a:hover { color: var(--acc); }
+  a:focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; }
+
+  footer { color: var(--dim); font-size: 0.78rem; border-top: 1px solid var(--line); padding-top: 1.6rem; }
+</style>
+</head>
+<body>
+<main>
+
+  <p class="wordmark"><span class="chev">&gt;</span> el dato existe<span class="cursor" aria-hidden="true"></span></p>
+
+  <div>
+    <h1>El dato existe. Solo que no te lo entregan en un formato usable.</h1>
+    <p>SUNAT, el SIRE, el OSCE, la empresa de luz: todos tienen tu información y ninguno te la da en algo con lo que puedas trabajar. Un PDF que no se puede leer, un portal que exporta mal, una consulta de a uno cuando necesitás quinientas.</p>
+    <p>Acá muestro cómo sacarla y convertirla en métricas que sirven para decidir. <span class="dim">Con data oficial y vías legítimas — sin scrapear nada.</span></p>
+    <p class="dim">Para equipos técnicos y contadores en Perú.</p>
+  </div>
+
+  <section>
+    <h2>Lo que viene</h2>
+    <ol>
+      <li><span class="n">01</span><span class="t">Cómo saber si un cliente te va a pagar: análisis de RUC con data de SUNAT y OSCE.</span></li>
+      <li><span class="n">02</span><span class="t">Doce recibos de luz convertidos en un tablero, con OCR y un modelo multimodal.</span></li>
+      <li><span class="n">03</span><span class="t">SIRE: bajar tus compras y ventas y sacar las métricas que SUNAT no te muestra.</span></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Dónde</h2>
+    <ul class="links">
+      <li><a href="https://www.youtube.com/@eldatoexiste">YouTube</a></li>
+      <li><a href="https://github.com/eldatoexiste">GitHub</a></li>
+      <li><a href="mailto:contacto@eldatoexiste.com">contacto@eldatoexiste.com</a></li>
+    </ul>
+  </section>
+
+  <footer>El código de cada pieza queda público en GitHub.</footer>
+
+</main>
+</body>
+</html>
